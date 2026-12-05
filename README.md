@@ -1,5 +1,10 @@
-# Vue 3 + Vite
+## Vue 3 Composition API — структура приложения
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+# Описание/Пошаговая инструкция выполнения домашнего задания:
+Создать фрагмент приложения на Vue 3 с использованием Composition API. Вынести бизнес‑логику в композиционные функции и продемонстрировать повторное использование.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+# Задачи:
+
+Создать 3–4 компонента и связать их через пропсы/эмиты.
+Вынести логику (работа с данными/валидаторы/формы) в use* композиционные функции.
+Добавить реактивность (ref, reactive, computed, watch).
