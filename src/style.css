@@ -237,4 +237,22 @@
   .filters-grid {
     @apply grid gap-3 sm:grid-cols-[1fr_auto_auto];
   }
+
+
+  .form-error {
+    @apply text-sm text-danger bg-red-50 border border-red-200 rounded-lg px-3 py-2;
+    animation: fadeIn 0.15s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-2px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }

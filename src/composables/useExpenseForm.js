@@ -1,4 +1,4 @@
-import { ref, reactive } from "vue";
+import { ref, reactive, watch } from "vue";
 
 export function getCurrentDate() { return new Date().toISOString().slice(0, 10); }
 export function useExpenseForm(onSubmit) {
@@ -8,6 +8,43 @@ export function useExpenseForm(onSubmit) {
   const description = ref("");
   const date = ref(getCurrentDate());
 
+  const error = ref("");
+  const hasError = ref(true);
+
+  watch(
+    [money, category, description, date],
+    () => {
+      error.value = ""
+      if (!money.value) {
+        error.value = "Укажите сумму";
+        hasError.value = true;
+        return;
+      }
+      else if (money.value < 0) {
+        error.value = "Сумма не должна быть отрицательной";
+        hasError.value = true;
+        return;
+      }
+      else if (!category.value) {
+        error.value = "Укажите категорию";
+        hasError.value = true;
+        return;
+      }
+      else if (!description.value) {
+        error.value = "Добавьте описание";
+        hasError.value = true;
+        return;
+      }
+      else if (!date.value) {
+        error.value = "Укажите дату";
+        hasError.value = true;
+        return;
+      }
+      hasError.value = false;
+    },
+    { deep: false, immediate: true }
+  )
+
   function reset() {
     money.value = "";
     category.value = "";
@@ -16,8 +53,8 @@ export function useExpenseForm(onSubmit) {
   }
 
   function handleSubmit() {
-    console.log("handleSubmit", money.value, category.value, description.value)
-    if (!money.value || !category.value || !description.value) return;
+    if (hasError)
+      return;
 
     onSubmit({
       money: money.value,
@@ -26,8 +63,8 @@ export function useExpenseForm(onSubmit) {
       date: date.value,
     });
     reset();
-
   };
 
-  return reactive({ money, date, category, description, handleSubmit })
+
+  return reactive({ money, date, category, description, error, hasError, handleSubmit })
 }
