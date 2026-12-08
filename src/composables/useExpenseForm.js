@@ -53,8 +53,9 @@ export function useExpenseForm(onSubmit) {
   }
 
   function handleSubmit() {
-    if (hasError)
+    if (hasError.value){
       return;
+    }
 
     onSubmit({
       money: money.value,
