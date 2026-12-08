@@ -205,8 +205,8 @@
   }
 
   .list-row {
-    @apply grid items-center gap-3 px-5 py-3 border-b border-line last:border-0 hover:bg-canvas transition;
-    grid-template-columns: 36px 1fr 120px 100px 96px;
+    @apply grid items-center gap-2 px-5 py-3 border-b border-line last:border-0 hover:bg-canvas transition;
+    grid-template-columns: 36px 1fr 100px 100px 36px;
   }
 
   .list-row-icon {

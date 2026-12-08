@@ -9,8 +9,8 @@ const emit = defineEmits(["remove"]);
   <div class="list-row">
     <div class="list-row-icon">{{ CATEGORIES[expense.category].emoji }}</div>
 
-    <div class="min-w-0">
-      <div class="font-medium truncate">{{ expense.description }}</div>
+    <div class="min-w-16">
+      <div class="font-medium  truncate">{{ expense.description }}</div>
       <span class="mt-1" :class="CATEGORIES[expense.category].badge">{{
         CATEGORIES[expense.category].label
       }}</span>
