@@ -1,296 +1,258 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+/* ═══════════════════════════════════════════════════════════════
+   Tailwind CSS v4 — единый файл стилей
+   ═══════════════════════════════════════════════════════════════ */
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* ───────────────────────────────────────────────────────────────
+   1. ТЕМА (замена tailwind.config.js)
+   ─────────────────────────────────────────────────────────────── */
+@theme {
+  /* Брендовые цвета */
+  --color-brand: #4f46e5;
+  --color-success: #16a34a;
+  --color-danger: #ef4444;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Текст и фон */
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-canvas: #f8fafc;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  /* Цвета категорий (для прогресс-баров) */
+  --color-cat-food: #f59e0b;
+  --color-cat-transit: #3b82f6;
+  --color-cat-fun: #a855f7;
+  --color-cat-home: #10b981;
+  --color-cat-other: #94a3b8;
+
+  /* Шрифт */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   2. БАЗА
+   ─────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+
+  *,
+  *::before,
+  *::after {
+    @apply box-border;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* ───────────────────────────────────────────────────────────────
+   3. УТИЛИТЫ, на которые ссылаются другие @apply
+      (в v4 обязаны быть @utility, иначе "unknown utility class")
+   ─────────────────────────────────────────────────────────────── */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-brand/40;
 }
 
-body {
-  margin: 0;
+@utility badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+/* ───────────────────────────────────────────────────────────────
+   4. КОМПОНЕНТЫ
+   ─────────────────────────────────────────────────────────────── */
+@layer components {
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
-
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
+  /* ── Карточки ─────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-xl border border-line shadow-sm;
   }
 
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
+  .card-body {
+    @apply p-5;
   }
 
-  .framework,
-  .vite {
-    position: absolute;
+  .card-title {
+    @apply text-lg font-semibold text-ink mb-4;
   }
 
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
+  /* ── Layout ───────────────────────────────────────────────── */
+  .app-shell {
+    @apply max-w-[1200px] mx-auto p-6 grid gap-6 items-start grid-cols-1 lg:grid-cols-[360px_1fr];
   }
 
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#app {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
+  .sidebar {
+    @apply flex flex-col gap-4;
   }
 
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
+  .main {
+    @apply flex flex-col gap-4;
   }
 
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
+  /* ── Header ───────────────────────────────────────────────── */
+  .app-header {
+    @apply border-b border-line bg-white;
   }
 
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
+  .app-header-inner {
+    @apply max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between;
   }
 
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
+  .app-logo {
+    @apply flex items-center gap-2 text-lg font-bold text-ink;
+  }
 
-    li {
-      flex: 1 1 calc(50% - 8px);
+  /* ── Кнопки (варианты на базе @utility btn) ───────────────── */
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-indigo-700 disabled:bg-indigo-300 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-muted hover:bg-canvas hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply btn bg-transparent text-danger hover:bg-red-50;
+  }
+
+  .btn-block {
+    @apply w-full;
+  }
+
+  /* ── Поля формы ───────────────────────────────────────────── */
+  .field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .field-label {
+    @apply text-sm font-medium text-ink;
+  }
+
+  .field-required {
+    @apply text-danger ml-0.5;
+  }
+
+  .field-hint {
+    @apply text-xs text-danger;
+  }
+
+  .input,
+  .select {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand transition;
+  }
+
+  .input-error {
+    @apply border-danger focus:ring-danger/30 focus:border-danger;
+  }
+
+  /* ── Бейджи категорий (варианты на базе @utility badge) ───── */
+  .badge-food {
+    @apply badge bg-amber-50 text-amber-700;
+  }
+
+  .badge-transit {
+    @apply badge bg-blue-50 text-blue-700;
+  }
+
+  .badge-fun {
+    @apply badge bg-purple-50 text-purple-700;
+  }
+
+  .badge-home {
+    @apply badge bg-emerald-50 text-emerald-700;
+  }
+
+  .badge-other {
+    @apply badge bg-slate-100 text-slate-600;
+  }
+
+  /* ── Сводка ───────────────────────────────────────────────── */
+  .summary-total {
+    @apply text-3xl font-bold tabular-nums text-ink;
+  }
+
+  .summary-meta {
+    @apply mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted;
+  }
+
+  .summary-meta strong {
+    @apply text-ink font-semibold tabular-nums;
+  }
+
+  /* ── Прогресс-бар по категориям ───────────────────────────── */
+  .cat-row {
+    @apply grid items-center gap-3 text-sm;
+    grid-template-columns: 90px 1fr 72px;
+  }
+
+  .cat-bar {
+    @apply h-2 rounded-full bg-line overflow-hidden;
+  }
+
+  .cat-bar-fill {
+    @apply h-full rounded-full transition-all;
+  }
+
+  .cat-amount {
+    @apply text-right tabular-nums text-ink font-medium;
+  }
+
+  /* ── Список расходов ──────────────────────────────────────── */
+  .list-header {
+    @apply flex items-center justify-between px-5 py-4 border-b border-line;
+  }
+
+  .list-row {
+    @apply grid items-center gap-2 px-5 py-3 border-b border-line last:border-0 hover:bg-canvas transition;
+    grid-template-columns: 36px 1fr 100px 100px 36px;
+  }
+
+  .list-row-icon {
+    @apply w-9 h-9 grid place-items-center rounded-lg bg-canvas text-lg;
+  }
+
+  .list-row-amount {
+    @apply text-right font-semibold tabular-nums text-ink;
+  }
+
+  .list-row-date {
+    @apply text-sm text-muted tabular-nums text-right;
+  }
+
+  .list-row-actions {
+    @apply flex justify-end gap-1 opacity-0 transition-opacity;
+  }
+
+  .list-row:hover .list-row-actions {
+    @apply opacity-100;
+  }
+
+  .empty-state {
+    @apply py-12 text-center text-muted text-sm;
+  }
+
+  /* ── Фильтры ──────────────────────────────────────────────── */
+  .filters-grid {
+    @apply grid gap-3 sm:grid-cols-[1fr_auto_auto];
+  }
+
+
+  .form-error {
+    @apply text-sm text-danger bg-red-50 border border-red-200 rounded-lg px-3 py-2;
+    animation: fadeIn 0.15s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-2px);
     }
 
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
   }
 }
