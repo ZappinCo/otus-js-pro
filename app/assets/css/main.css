@@ -1,0 +1,280 @@
+/* ═══════════════════════════════════════════════════════════════
+   Tailwind CSS v4 — единый файл стилей
+   ═══════════════════════════════════════════════════════════════ */
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────
+   1. ТЕМА (замена tailwind.config.js)
+   ─────────────────────────────────────────────────────────────── */
+@theme {
+    /* Брендовые цвета */
+    --color-brand: #4f46e5;
+    --color-success: #16a34a;
+    --color-danger: #ef4444;
+
+    /* Текст и фон */
+    --color-ink: #0f172a;
+    --color-muted: #64748b;
+    --color-line: #e2e8f0;
+    --color-canvas: #f8fafc;
+
+    /* Цвета категорий (для прогресс-баров) */
+    --color-cat-food: #f59e0b;
+    --color-cat-transit: #3b82f6;
+    --color-cat-fun: #a855f7;
+    --color-cat-home: #10b981;
+    --color-cat-other: #94a3b8;
+
+    /* Шрифт */
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   2. БАЗА
+   ─────────────────────────────────────────────────────────────── */
+@layer base {
+    html {
+        @apply scroll-smooth;
+    }
+
+    body {
+        @apply bg-canvas text-ink font-sans antialiased;
+    }
+
+    *,
+    *::before,
+    *::after {
+        @apply box-border;
+    }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   3. УТИЛИТЫ, на которые ссылаются другие @apply
+      (в v4 обязаны быть @utility, иначе "unknown utility class")
+   ─────────────────────────────────────────────────────────────── */
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium transition focus:outline-none focus:ring-2 focus:ring-brand/40 ;
+}
+
+@utility badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   4. КОМПОНЕНТЫ
+   ─────────────────────────────────────────────────────────────── */
+@layer components {
+
+    /* ── Карточки ─────────────────────────────────────────────── */
+    .card {
+        @apply bg-white rounded-xl border border-line shadow-sm;
+    }
+
+    .card-body {
+        @apply p-5;
+    }
+
+    .card-title {
+        @apply text-lg font-semibold text-ink mb-4;
+    }
+
+    /* ── Layout ───────────────────────────────────────────────── */
+    .app-shell-no-grid {
+        @apply max-w-[1200px] mx-auto p-6;
+    }
+
+    .app-shell {
+        @apply  max-w-[1200px] mx-auto p-6 grid gap-6 items-start grid-cols-1 lg:grid-cols-[360px_1fr];
+    }
+
+
+
+    .sidebar {
+        @apply flex flex-col gap-4;
+    }
+
+    .main {
+        @apply flex flex-col gap-4;
+    }
+
+    /* ── Header ───────────────────────────────────────────────── */
+    .app-header {
+        @apply border-b border-line bg-white;
+    }
+
+    .app-header-inner {
+        @apply max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between;
+    }
+
+    .app-logo {
+        @apply flex items-center gap-2 text-lg font-bold text-ink;
+    }
+
+    /* ── Кнопки (варианты на базе @utility btn) ───────────────── */
+    .btn-primary {
+        @apply btn bg-brand text-white hover:bg-indigo-700 disabled:bg-indigo-300 disabled:cursor-not-allowed;
+    }
+
+    .btn-ghost {
+        @apply btn bg-transparent text-muted hover:bg-canvas hover:text-ink;
+    }
+
+    .btn-danger {
+        @apply btn bg-transparent text-danger hover:bg-red-50 text-2xl;
+    }
+
+    .btn-block {
+        @apply w-full;
+    }
+
+    /* ── Поля формы ───────────────────────────────────────────── */
+    .field {
+        @apply flex flex-col gap-1.5;
+    }
+
+    .field-label {
+        @apply text-sm font-medium text-ink;
+    }
+
+    .field-required {
+        @apply text-danger ml-0.5;
+    }
+
+    .field-hint {
+        @apply text-xs text-danger;
+    }
+
+    .input,
+    .select {
+        @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand transition;
+    }
+
+    .input-error {
+        @apply border-danger focus:ring-danger/30 focus:border-danger;
+    }
+
+    /* ── Бейджи категорий (варианты на базе @utility badge) ───── */
+    .badge-food {
+        @apply badge bg-amber-50 text-amber-700;
+    }
+
+    .badge-transit {
+        @apply badge bg-blue-50 text-blue-700;
+    }
+
+    .badge-fun {
+        @apply badge bg-purple-50 text-purple-700;
+    }
+
+    .badge-home {
+        @apply badge bg-emerald-50 text-emerald-700;
+    }
+
+    .badge-other {
+        @apply badge bg-slate-100 text-slate-600;
+    }
+
+    /* ── Сводка ───────────────────────────────────────────────── */
+    .summary-total {
+        @apply text-3xl font-bold tabular-nums text-ink;
+    }
+
+    .summary-meta {
+        @apply mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted;
+    }
+
+    .summary-meta strong {
+        @apply text-ink font-semibold tabular-nums;
+    }
+
+    /* ── Прогресс-бар по категориям ───────────────────────────── */
+    .cat-row {
+        @apply grid items-center gap-3 text-sm;
+        grid-template-columns: 90px 1fr 72px;
+    }
+
+    .cat-bar {
+        @apply h-2 rounded-full bg-line overflow-hidden;
+    }
+
+    .cat-bar-fill {
+        @apply h-full rounded-full transition-all;
+    }
+
+    .cat-amount {
+        @apply text-right tabular-nums text-ink font-medium;
+    }
+
+    /* ── Список расходов ──────────────────────────────────────── */
+    .list-header {
+        @apply flex items-center justify-between px-5 py-4 border-b border-line;
+    }
+
+    .list-main{
+        @apply grid px-5 py-3 border-b border-line last:border-0 hover:bg-canvas transition gap-2;
+        grid-template-columns: 1fr 36px;
+    }
+    .list-row {
+        @apply grid items-center gap-2 ;
+        grid-template-columns: 36px 1fr 100px 100px;
+    }
+
+    .list-row-icon {
+        @apply w-9 h-9 grid place-items-center rounded-lg bg-canvas text-lg;
+    }
+
+    .list-row-amount {
+        @apply text-right font-semibold tabular-nums text-ink;
+    }
+
+    .list-row-date {
+        @apply text-sm text-muted tabular-nums text-right;
+    }
+
+    .list-row-actions {
+        @apply flex justify-end gap-1;
+    }
+
+    .list-row:hover .list-row-actions {
+        @apply opacity-100;
+    }
+
+    .empty-state {
+        @apply py-12 text-center text-muted text-sm;
+    }
+
+    /* ── Фильтры ──────────────────────────────────────────────── */
+    .filters-grid {
+        @apply grid gap-3 sm:grid-cols-[1fr_auto_auto];
+    }
+
+
+    .form-error {
+        @apply text-sm text-danger bg-red-50 border border-red-200 rounded-lg px-3 py-2;
+        animation: fadeIn 0.15s ease-out;
+    }
+
+    .app-nav {
+        @apply flex items-center gap-1;
+    }
+
+    .app-nav-link {
+        @apply px-3 py-1.5 rounded-lg text-sm font-medium text-muted transition hover:bg-canvas hover:text-ink;
+    }
+
+    .app-nav-link.router-link-active {
+        @apply bg-brand/10 text-brand;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-2px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
