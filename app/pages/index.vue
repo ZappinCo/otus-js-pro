@@ -1,10 +1,7 @@
-<!-- pages/index.vue -->
 <script setup>
 import { useExpenseData } from '~/composables/useExpenseData'
-import { useExpenseSummary } from '~/composables/useExpenseSummary'
 
-const expenses = useExpenseData()
-const summary = useExpenseSummary(() => expenses.expenses.value)
+const expenses = await useExpenseData()
 </script>
 
 <template>

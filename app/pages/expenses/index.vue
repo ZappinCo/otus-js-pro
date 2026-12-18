@@ -1,6 +1,6 @@
 <script setup>
 import { useExpenseData } from '~/composables/useExpenseData'
-const expenses = useExpenseData()
+const expenses = await useExpenseData()
 </script>
 
 <template>

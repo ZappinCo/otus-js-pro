@@ -1,7 +1,7 @@
 <script setup>
 import { useExpenseData } from '~/composables/useExpenseData'
 
-const expenses = useExpenseData()
+const expenses = await useExpenseData()
 
 async function handleSubmit(payload) {
   await expenses.addExpense(payload)
@@ -11,7 +11,7 @@ async function handleSubmit(payload) {
 
 <template>
   <div class="app-shell-no-grid">
-    <section class="card ">
+    <section class="card">
       <ExpenseForm @submit="handleSubmit" />
     </section>
   </div>
